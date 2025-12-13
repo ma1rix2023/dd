@@ -153,12 +153,11 @@
 }
 
 /* "Double Digit Group" – стиль как в старом .logo */
-/* "Double Digit Group" — стиль как в старом .logo */
 
 .ddc-brand-line-main {
     display: block;
     font-size: 18px;              /* как .logo */
-    font-weight: 520;
+    font-weight: 600;
     letter-spacing: 0.05px;       /* тот же плотный кернинг */
     color: var(--ddc-primary);    /* аналог var(--primary-blue) */
     cursor: pointer;
