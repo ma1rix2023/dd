@@ -21,6 +21,8 @@
     --ddc-radius-sm: 8px;
     --ddc-section-padding-desktop: 88px;
     --ddc-section-padding-mobile: 56px;
+    --ddc-header-height: 64px;
+    --ddc-announcement-height: 0px;
 }
 
 /* =========================
@@ -42,6 +44,32 @@
     font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+}
+
+/* Skip link (keyboard accessibility) */
+.ddc-skip-link {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    z-index: 2000;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid var(--ddc-border);
+    color: var(--ddc-primary);
+    text-decoration: none;
+    box-shadow: var(--ddc-shadow-soft);
+    transform: translateY(-140%);
+    transition: transform 0.18s ease-out;
+}
+
+.ddc-skip-link:focus {
+    transform: translateY(0);
+}
+
+/* Better anchor positioning when using native hash links */
+.ddc-page section[id] {
+    scroll-margin-top: calc(var(--ddc-header-height) + var(--ddc-announcement-height) + 16px);
 }
 
 /* Фокус и доступность */
@@ -303,7 +331,7 @@ text-transform: uppercase;
     .ddc-nav {
         position: fixed;
         inset-inline: 16px;
-        top: 60px;
+        top: calc(var(--ddc-header-height) + var(--ddc-announcement-height) + 8px);
         background: #ffffff;
         border-radius: 14px;
         border: 1px solid var(--ddc-border);
@@ -1272,7 +1300,7 @@ font-weight: 600;
 
 @media (max-width: 640px) {
     .ddc-form-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
     }
 }
 
@@ -1507,6 +1535,7 @@ font-weight: 600;
     font-size: 12px;
     transition: transform 0.3s ease;
     will-change: transform;
+    transform: translateY(-110%);
 }
 
 .ddc-announcement.is-visible {
@@ -1590,38 +1619,6 @@ font-weight: 600;
         transition: none !important;
     }
 }
-/* INSIGHTS – SOURCE FILTER & EXTERNAL LABELS */
-
-.ddc-filter-bar-insights {
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-  overflow-x: auto;
-}
-
-.ddc-filter-bar-insights .ddc-filter-button {
-  white-space: nowrap;
-}
-
-.ddc-insight-source {
-  margin-top: 0.5rem;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ddc-muted);
-}
-
-.ddc-insight-source span {
-  font-weight: 600;
-}
-
-.ddc-insights-disclaimer {
-  margin-top: 2rem;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--ddc-muted);
-  max-width: 720px;
-}
-
 /* INSIGHTS – source filter & external labels */
 
 .ddc-filter-bar-insights {
@@ -1685,7 +1682,7 @@ font-weight: 600;
         padding-block: 20px;
     }
 }
-@media (max-width: 640) {
+@media (max-width: 640px) {
     .ddc-section {
         padding-block: 20px;
     }

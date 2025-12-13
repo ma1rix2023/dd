@@ -7,6 +7,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
           content="Double Digit Capital – investment banking and structuring solutions across GCC, UK, US and India. Private credit, real estate acquisitions, structured finance and quantitative strategies.">
+    <meta name="theme-color" content="#1B365D">
+    <meta name="color-scheme" content="light">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Double Digit Capital – Investment Banking & Structuring Solutions">
+    <meta property="og:description" content="Investment banking and structuring solutions across GCC, UK, US and India. Private credit, real estate acquisitions, structured finance and quantitative strategies.">
+    <meta property="og:locale" content="en_US">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="ddc-main.css?v=6">
 <!-- Google tag (gtag.js) -->
@@ -25,6 +35,8 @@
 <body class="ddc-page">
 
 <div class="ddc-progress-bar" id="ddcProgressBar"></div>
+
+<a class="ddc-skip-link" href="#mainContent">Skip to content</a>
 
 <header class="ddc-header">
     <div class="ddc-container ddc-header-inner">
@@ -53,7 +65,9 @@
         <button class="ddc-menu-toggle"
                 id="ddcMenuToggle"
                 type="button"
-                aria-label="Toggle navigation">
+                aria-label="Toggle navigation"
+                aria-controls="ddcNav"
+                aria-expanded="false">
             <span class="ddc-menu-toggle-line"></span>
             <span class="ddc-menu-toggle-line"></span>
             <span class="ddc-menu-toggle-line"></span>
@@ -78,7 +92,7 @@
     </div>
 </div>
 
-<main>
+<main id="mainContent">
 
     <!-- HERO / OVERVIEW -->
     <section class="ddc-section ddc-hero" id="home">
@@ -749,10 +763,10 @@
             <!-- Card 1 – перед тобой -->
             <article class="ddc-team-card">
                 <div class="ddc-team-photo">
-                    <span class="ddc-team-initials">T1</span>
+                    <span class="ddc-team-initials">CD</span>
                 </div>
                 <div class="ddc-team-body">
-                    <h3 class="ddc-team-name">Chetan Dongra 1</h3>
+                    <h3 class="ddc-team-name">Chetan Dongra</h3>
                     <p class="ddc-team-role">CEO & Managing Partner</p>
                     <p class="ddc-team-text">
                         Brings over 18 years of experience in investment banking, infrastructure development, corporate restructuring and cross-border deal execution, and serves on the boards of multiple entities in the UAE & Bahrain. DIFC Approved Person with senior responsibility for business growth, capital raising and performance improvement across regional and international markets. 
@@ -793,7 +807,7 @@
             <!-- Card 3 – после тебя -->
             <article class="ddc-team-card">
                 <div class="ddc-team-photo">
-                    <span class="ddc-team-initials">T2</span>16:11 06/12/2025
+                    <span class="ddc-team-initials">CT</span>
                 </div>
                 <div class="ddc-team-body">
                     <h3 class="ddc-team-name">Core Team</h3>
@@ -1049,6 +1063,7 @@
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const body = document.body;
+        const root = document.documentElement;
         const main = document.querySelector('main');
         const header = document.querySelector('.ddc-header');
         const progressBar = document.getElementById('ddcProgressBar');
@@ -1065,6 +1080,11 @@
 
             // Position announcement bar directly under the header
             announcement.style.top = header.offsetHeight + 'px';
+            root.style.setProperty('--ddc-header-height', header.offsetHeight + 'px');
+            root.style.setProperty(
+                '--ddc-announcement-height',
+                announcement.classList.contains('is-visible') ? announcement.offsetHeight + 'px' : '0px'
+            );
 
             // Shift main content when the announcement bar is visible
             if (announcement.classList.contains('is-visible') && main) {
@@ -1137,11 +1157,24 @@
         }
 
         // Mobile navigation toggle
+        function setNavOpen(isOpen) {
+            if (!menuToggle || !nav) return;
+            nav.classList.toggle('is-open', isOpen);
+            menuToggle.classList.toggle('is-active', isOpen);
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            body.classList.toggle('ddc-nav-open', isOpen);
+        }
+
         if (menuToggle && nav) {
             menuToggle.addEventListener('click', () => {
-                const isOpen = nav.classList.toggle('is-open');
-                menuToggle.classList.toggle('is-active', isOpen);
-                body.classList.toggle('ddc-nav-open', isOpen);
+                const willOpen = !nav.classList.contains('is-open');
+                setNavOpen(willOpen);
+                if (willOpen) {
+                    const firstLink = nav.querySelector('a, button');
+                    if (firstLink) firstLink.focus({ preventScroll: true });
+                } else {
+                    menuToggle.focus({ preventScroll: true });
+                }
             });
         }
 
@@ -1168,14 +1201,38 @@
                 });
 
                 if (nav && nav.classList.contains('is-open')) {
-                    nav.classList.remove('is-open');
-                    if (menuToggle) {
-                        menuToggle.classList.remove('is-active');
-                    }
-                    body.classList.remove('ddc-nav-open');
+                    setNavOpen(false);
                 }
             });
         });
+
+        // Close mobile nav on escape / click outside
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+            if (nav && nav.classList.contains('is-open')) {
+                setNavOpen(false);
+                return;
+            }
+            if (announcement && announcement.classList.contains('is-visible')) {
+                announcement.classList.remove('is-visible');
+                body.classList.remove('ddc-announcement-open');
+                updateOffsets();
+            }
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!nav || !menuToggle) return;
+            if (!nav.classList.contains('is-open')) return;
+            const target = event.target;
+            if (!(target instanceof Element)) return;
+            if (nav.contains(target) || menuToggle.contains(target)) return;
+            setNavOpen(false);
+        });
+
+        // Keep CSS offsets updated even without announcement
+        if (header) {
+            root.style.setProperty('--ddc-header-height', header.offsetHeight + 'px');
+        }
 
         // Intersection observer for animations
         if ('IntersectionObserver' in window) {
