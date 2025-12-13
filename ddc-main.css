@@ -124,13 +124,12 @@
     cursor: pointer;
 }
 
-/* "Double Digit Group" – стиль как в старом .logo */
-/* "Double Digit Group" — стиль как в старом .logo */
+/* "Double Digit Group" — style like old .logo */
 
 .ddc-brand-line-main {
     display: block;
     font-size: 18px;              /* как .logo */
-    font-weight: 520;
+    font-weight: 600;
     letter-spacing: 0.05px;       /* тот же плотный кернинг */
     color: var(--ddc-primary);    /* аналог var(--primary-blue) */
     cursor: pointer;
@@ -1622,38 +1621,6 @@ font-weight: 600;
   max-width: 720px;
 }
 
-/* INSIGHTS – source filter & external labels */
-
-.ddc-filter-bar-insights {
-    margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
-    overflow-x: auto;
-}
-
-.ddc-filter-bar-insights .ddc-filter-button {
-    white-space: nowrap;
-}
-
-.ddc-insight-source {
-    margin-top: 0.5rem;
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ddc-muted);
-}
-
-.ddc-insight-source span {
-    font-weight: 600;
-}
-
-.ddc-insights-disclaimer {
-    margin-top: 2rem;
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--ddc-muted);
-    max-width: 720px;
-}
-
 /* Планшеты – 2 карточки в ряд */
 @media (max-width: 992px) {
     .ddc-team-grid {
@@ -1685,7 +1652,7 @@ font-weight: 600;
         padding-block: 20px;
     }
 }
-@media (max-width: 640) {
+@media (max-width: 640px) {
     .ddc-section {
         padding-block: 20px;
     }
